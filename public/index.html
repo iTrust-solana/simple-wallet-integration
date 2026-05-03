@@ -1,11 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Solana Wallet — Devnet</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     body {
       font-family: system-ui, -apple-system, sans-serif;
@@ -22,7 +27,7 @@
       border: 1px solid #2a2a4a;
       border-radius: 12px;
       padding: 2rem;
-      max-width: 480px;
+      max-width: 680px;
       width: 90%;
       text-align: center;
     }
@@ -40,8 +45,16 @@
       letter-spacing: 0.05em;
     }
 
-    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
-    p.sub { color: #888; font-size: 0.875rem; margin-bottom: 1.5rem; }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p.sub {
+      color: #888;
+      font-size: 0.875rem;
+      margin-bottom: 1.5rem;
+    }
 
     #connect-btn {
       background: #7c3aed;
@@ -53,8 +66,23 @@
       cursor: pointer;
       transition: background 0.2s;
     }
-    #connect-btn:hover { background: #6d28d9; }
-    #connect-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    #connect-btn:hover {
+      background: #6d28d9;
+    }
+
+    #connect-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #connect-btn.connected {
+      background: #b91c1c;
+    }
+
+    #connect-btn.connected:hover {
+      background: #991b1b;
+    }
 
     /* Wallet info shown after connection */
     #wallet-info {
@@ -98,6 +126,7 @@
     }
   </style>
 </head>
+
 <body>
   <div class="card">
     <!-- Devnet badge makes the active cluster explicit -->
@@ -122,4 +151,5 @@
   <!-- Bundled output produced by `bun run build` -->
   <script src="/bundle.js"></script>
 </body>
+
 </html>

@@ -36,10 +36,10 @@ Click **Connect Wallet**, approve in the popup, and your devnet address will app
 
 ## Available scripts
 
-| Script | Command | Description |
-|--------|---------|-------------|
+| Script    | Command         | Description                                                |
+| --------- | --------------- | ---------------------------------------------------------- |
 | **build** | `bun run build` | Bundles `src/main.ts` → `public/bundle.js` for the browser |
-| **dev** | `bun run dev` | Runs **build** then starts the dev server on port 3000 |
+| **dev**   | `bun run dev`   | Runs **build** then starts the dev server on port 3000     |
 
 ## Integrating @solana/web3.js with Bun + TypeScript
 
@@ -113,6 +113,10 @@ const RPC_ENDPOINT = clusterApiUrl(CLUSTER);
 
 The UI also displays a prominent **DEVNET** badge so users always know which cluster they are on.
 
-## License
+## Screen
 
-[MIT](LICENSE)
+Before wallet is connect:
+![connect](./assets/screen1.png)
+
+After wallet is connected:
+![connected](./assets/screen2.png)

@@ -139,7 +139,10 @@ async function connectWallet(): Promise<void> {
     const addressEl = $("#wallet-address");
     addressEl.textContent = publicKey.toBase58();
     $("#wallet-info").style.display = "block";
-    btn.textContent = "Connected";
+    btn.textContent = "Disconnect";
+    btn.dataset.connected = "true";
+    btn.classList.add("connected");
+    btn.disabled = false;
 
     // Fetch balance and verify devnet reachability.
     console.log(`[rpc] Creating Connection to ${RPC_ENDPOINT} (commitment: confirmed)`);
@@ -183,13 +186,49 @@ async function connectWallet(): Promise<void> {
   }
 }
 
+/**
+ * Disconnects from the injected wallet and resets the UI back to its
+ * initial "Connect Wallet" state.
+ */
+async function disconnectWallet(): Promise<void> {
+  const btn = $("#connect-btn") as HTMLButtonElement;
+  btn.disabled = true;
+  setStatus("Disconnecting…");
+
+  const provider = getProvider();
+  if (provider) {
+    try {
+      await provider.disconnect();
+      console.log("[wallet] Disconnected.");
+    } catch (err) {
+      console.warn("[wallet] disconnect() error (ignored):", err);
+    }
+  }
+
+  // Reset UI
+  btn.textContent = "Connect Wallet";
+  btn.dataset.connected = "";
+  btn.classList.remove("connected");
+  btn.disabled = false;
+  $("#wallet-info").style.display = "none";
+  $("#wallet-address").textContent = "";
+  $("#wallet-balance").textContent = "Loading…";
+  setStatus("Wallet disconnected.");
+}
+
 // ---------------------------------------------------------------------------
 // Bootstrap
 // ---------------------------------------------------------------------------
 
 document.addEventListener("DOMContentLoaded", () => {
   const btn = $("#connect-btn");
-  btn.addEventListener("click", connectWallet);
+  btn.addEventListener("click", () => {
+    if ((btn as HTMLButtonElement).dataset.connected === "true") {
+      disconnectWallet();
+    } else {
+      connectWallet();
+    }
+  });
 
   // Inform users early if no wallet extension is detected.
   if (!getProvider()) {

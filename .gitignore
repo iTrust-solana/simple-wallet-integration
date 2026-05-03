@@ -144,3 +144,5 @@ vite.config.ts.timestamp-*
 
 # Bun build output
 public/bundle.js
+
+.DS_Store
