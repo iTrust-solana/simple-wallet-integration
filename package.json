@@ -1,0 +1,19 @@
+{
+  "name": "simple-wallet-integration",
+  "module": "src/main.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun build src/main.ts --outfile public/bundle.js --target browser",
+    "dev": "bun run build && bun run server.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.4"
+  }
+}
